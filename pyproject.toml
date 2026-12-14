@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-guard"
+version = "0.1.0"
+description = "Local, independently-run workspace checkpoint and recovery tool"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.116,<1",
+  "keyring>=25.6,<27",
+  "mcp>=1.13,<2",
+  "portalocker>=3.2,<4",
+  "pydantic>=2.11,<3",
+  "uvicorn>=0.35,<1",
+  "watchdog>=6,<7",
+]
+
+[project.scripts]
+carrytree = "agent_guard.cli:main"
+agent-guard = "agent_guard.cli:main"
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28,<1",
+  "jsonschema>=4.25,<5",
+  "pytest>=8.4,<10",
+  "ruff>=0.13,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_guard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

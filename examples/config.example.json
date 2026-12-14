@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "data_dir": "C:/ABSOLUTE/PATH/AgentGuardData",
+  "vault_relative_path": "vaults/default",
+  "credential_backend": "os_keyring_required",
+  "watch": {
+    "idle_seconds": 30,
+    "max_attempt_interval_seconds": 120,
+    "reconcile_seconds": 60,
+    "full_hash_reconcile_seconds": 300,
+    "heartbeat_seconds": 5,
+    "heartbeat_stale_seconds": 30,
+    "queue_limit": 32
+  },
+  "capture": {
+    "max_total_bytes": 268435456,
+    "max_file_bytes": 33554432,
+    "max_files": 20000,
+    "max_retries": 3,
+    "follow_symlinks": false,
+    "restore_verify_every_checkpoint": true,
+    "restic_force_read": true,
+    "mass_deletion_warning_fraction": 0.3
+  },
+  "ui": {
+    "host": "127.0.0.1",
+    "port": 8768,
+    "external_bind_allowed": false
+  },
+  "mcp": {
+    "transport": "stdio",
+    "expose_restore": false,
+    "expose_shell": false
+  },
+  "remote": {
+    "enabled": false
+  },
+  "retention": {
+    "automatic_forget": false,
+    "automatic_prune": false
+  },
+  "autostart": {
+    "enabled": false
+  }
+}

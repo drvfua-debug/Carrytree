@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "workspace_id": "11111111-1111-4111-8111-111111111111",
+  "revision": 1,
+  "updated_at": "2026-10-07T00:00:00Z",
+  "objective": "fixtureの保存・復元を確認する",
+  "current_step": "復元検証前",
+  "completed": [
+    "fixtureを用意した"
+  ],
+  "next_actions": [
+    "実resticで保存と復元を検証する"
+  ],
+  "known_failures": [],
+  "tests": [
+    {
+      "name": "実restic往復試験",
+      "result": "UNKNOWN",
+      "evidence_level": "agent_reported",
+      "observed_at": "2026-10-07T00:00:00Z",
+      "evidence_ref": null
+    }
+  ],
+  "evidence_level": "agent_reported"
+}

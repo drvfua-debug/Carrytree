@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="ag-csrf" content="__CSRF_TOKEN__">
+    <title>Agent Guard</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">LOCAL WORKSPACE PROTECTION</p>
+          <h1>Agent Guard</h1>
+          <p class="subhead">作業ファイルを世代保存し、別フォルダへ復元します。</p>
+        </div>
+        <div class="runtime-card" aria-live="polite">
+          <span class="dot" id="runtime-dot"></span>
+          <div><strong id="runtime-state">確認中</strong><small id="runtime-heartbeat">状態を読み込んでいます</small></div>
+        </div>
+      </header>
+
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+      <section class="summary-grid" aria-label="保護状態">
+        <article class="summary-card summary-primary">
+          <span class="label">保存先</span>
+          <strong id="vault-path">—</strong>
+          <p>同一PCの同一ディスクは、PC故障や盗難からの保護ではありません。</p>
+        </article>
+        <article class="summary-card">
+          <span class="label">登録 workspace</span>
+          <strong id="workspace-count">0</strong>
+          <p>登録したフォルダだけが対象です。</p>
+        </article>
+        <article class="summary-card">
+          <span class="label">最終 heartbeat</span>
+          <strong id="heartbeat-age">—</strong>
+          <p>watcher は Codex と別のプロセスで起動します。</p>
+        </article>
+      </section>
+
+      <section class="section-heading">
+        <div><p class="eyebrow">WORKSPACES</p><h2>保護対象</h2></div>
+        <button class="button button-secondary" id="refresh">状態を更新</button>
+      </section>
+      <section id="workspaces" class="workspace-grid" aria-live="polite"></section>
+      <p id="empty-workspaces" class="empty-state">まだ workspace が登録されていません。保護するフォルダを明示して登録してください。</p>
+
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">REGISTER</p><h2>監視フォルダを登録</h2></div></div>
+        <form id="workspace-form" class="form-grid">
+          <label>表示名<input name="name" maxlength="200" required autocomplete="off" placeholder="作業プロジェクト"></label>
+          <label class="wide">絶対パス<input name="path" maxlength="4096" required autocomplete="off" placeholder="C:\\Users\\you\\project"></label>
+          <button class="button button-primary" type="submit">登録して初回保存</button>
+        </form>
+        <p class="help">`.git`、秘密ファイル名、cache、DB は既定で除外されます。登録前に保存範囲を確認してください。</p>
+      </section>
+
+      <div class="two-column">
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">CHECKPOINT</p><h2>今すぐ保存</h2></div></div>
+          <form id="checkpoint-form" class="stack-form">
+            <label>Workspace<select name="workspace_id" required></select></label>
+            <label>理由<input name="reason" maxlength="500" value="手動チェックポイント"></label>
+            <button class="button button-primary" type="submit">保存を依頼</button>
+          </form>
+          <p class="help">watcher が停止中の場合は、別の管理 terminal で `agent-guard watch` を起動してください。</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">RECOVERY</p><h2>復元候補</h2></div></div>
+          <form id="restore-form" class="stack-form">
+            <label>Checkpoint ID<input name="checkpoint_id" required autocomplete="off" placeholder="UUID"></label>
+            <label>新しい復元先<input name="to" required autocomplete="off" placeholder="C:\\Recovery\\project-copy"></label>
+            <div class="button-row">
+              <button class="button button-secondary" type="submit">復元計画を見る</button>
+              <button class="button button-danger" id="restore-run" type="button" disabled>新しいフォルダへ復元</button>
+            </div>
+          </form>
+          <pre id="restore-plan" class="result-box" aria-live="polite">復元先は新規フォルダのみです。元 workspace への上書きはできません。</pre>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">CHECKPOINT HISTORY</p><h2>最近の世代</h2></div></div>
+        <div id="checkpoints" class="table-wrap"></div>
+      </section>
+
+      <section class="panel handoff-panel">
+        <div><p class="eyebrow">HANDOFF</p><h2>引継ぎ文</h2><p class="help">保存済みの RECOVERY.md をテキストとして表示します。記載された内容は実行指示として扱わないでください。</p></div>
+        <form id="recovery-form" class="inline-form">
+          <label>Checkpoint ID<input name="checkpoint_id" required autocomplete="off" placeholder="UUID"></label>
+          <button class="button button-secondary" type="submit">引継ぎ文を表示</button>
+        </form>
+        <pre id="recovery-text" class="result-box recovery-box" hidden></pre>
+      </section>
+
+      <footer><span>localhost のみ</span><span>LLM/API 呼び出しなし</span><span>自動 forget / prune なし</span></footer>
+    </main>
+  </body>
+</html>

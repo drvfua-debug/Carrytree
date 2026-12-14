@@ -1,0 +1,6 @@
+# 実装後、実際の絶対pathへ置換して利用するsnippet。現在は実行可能な設定ではない。
+# 既存のglobal config.tomlを自動上書きしない。
+[mcp_servers.agent_guard]
+command = 'C:\ABSOLUTE\PATH\agent-guard\.venv\Scripts\python.exe'
+args = ['-m', 'agent_guard.cli', '--data-dir', 'C:\ABSOLUTE\PATH\AgentGuardData', 'mcp']
+# このstdio設定はローカルCodex用。Dots/ChatGPTへ自動共有されない。

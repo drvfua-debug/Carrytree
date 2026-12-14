@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Guard Checkpoint v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "checkpoint_id",
+    "workspace_id",
+    "captured_at",
+    "coverage",
+    "source_location",
+    "manifest_sha256",
+    "task_revision",
+    "needs_review",
+    "consistency"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "checkpoint_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "workspace_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "coverage": {
+      "enum": [
+        "selected_workspace",
+        "state_only",
+        "none"
+      ]
+    },
+    "source_location": {
+      "enum": [
+        "local",
+        "shared_local",
+        "remote_bundle"
+      ]
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "task_revision": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "needs_review": {
+      "type": "boolean"
+    },
+    "consistency": {
+      "const": "file_set_best_effort"
+    }
+  }
+}

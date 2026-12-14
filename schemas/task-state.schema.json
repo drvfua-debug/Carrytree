@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Guard TaskState v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workspace_id",
+    "revision",
+    "updated_at",
+    "objective",
+    "current_step",
+    "completed",
+    "next_actions",
+    "known_failures",
+    "tests",
+    "evidence_level"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "workspace_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "objective": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "current_step": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "completed": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "next_actions": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "known_failures": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "evidence_level": {
+      "enum": [
+        "agent_reported",
+        "guard_observed",
+        "imported"
+      ]
+    },
+    "tests": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "result",
+          "evidence_level",
+          "observed_at"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "result": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "SKIP",
+              "UNKNOWN"
+            ]
+          },
+          "evidence_level": {
+            "enum": [
+              "agent_reported",
+              "guard_observed",
+              "imported"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          }
+        }
+      }
+    }
+  }
+}

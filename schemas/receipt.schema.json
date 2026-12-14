@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Guard Receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "checkpoint_id",
+    "workspace_id",
+    "phase",
+    "coverage",
+    "source_location",
+    "storage_domain",
+    "snapshot_id",
+    "manifest_sha256",
+    "bundle_sha256",
+    "destination_id",
+    "captured_at",
+    "received_at",
+    "verified_at",
+    "needs_review"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "receipt_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "checkpoint_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "workspace_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "phase": {
+      "enum": [
+        "COMMITTED",
+        "VERIFIED"
+      ]
+    },
+    "coverage": {
+      "enum": [
+        "selected_workspace",
+        "state_only",
+        "none"
+      ]
+    },
+    "source_location": {
+      "enum": [
+        "local",
+        "shared_local",
+        "remote_bundle"
+      ]
+    },
+    "storage_domain": {
+      "enum": [
+        "same_disk",
+        "other_disk",
+        "off_host",
+        "unknown"
+      ]
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "bundle_sha256": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "destination_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verified_at": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "format": "date-time"
+        }
+      ]
+    },
+    "needs_review": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "VERIFIED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verified_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  ]
+}
